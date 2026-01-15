@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Commerce Stack — Forest Admin Opportunity</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            font-size: 13px;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #1a1a1a;
+        }
+        .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+        .header p { color: #666; font-size: 0.85rem; }
+        .header .internal-badge {
+            display: inline-block;
+            background: #18181b;
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* Insight Boxes */
+        .insight-box {
+            background: #f8f8f8;
+            border-left: 4px solid #1a1a1a;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .insight-box.breaking { border-color: #dc2626; background: #fef2f2; }
+        .insight-box.key { border-color: #2563eb; background: #eff6ff; }
+        .insight-box.forest { border-color: #38bdf8; background: #f0f9ff; }
+        .insight-box.opportunity { border-color: #10b981; background: #ecfdf5; }
+        .insight-box h2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .insight-box p { font-size: 0.8rem; color: #444; }
+        .insight-box .highlight { background: #fff; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin: 28px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            background: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .flow-diagram h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .flow-step {
+            flex: 1;
+            background: #2a2a2a;
+            border-radius: 6px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .flow-step.active { background: #3b82f6; }
+        .flow-step.forest-step { background: #0891b2; border: 2px solid #38bdf8; }
+        .flow-step.gap { background: transparent; border: 2px dashed #f59e0b; }
+        .flow-step .num { font-size: 0.6rem; color: #666; }
+        .flow-step.active .num, .flow-step.forest-step .num { color: #93c5fd; }
+        .flow-step.gap .num { color: #f59e0b; }
+        .flow-step .name { font-size: 0.75rem; font-weight: 600; margin: 4px 0; }
+        .flow-step.gap .name { color: #f59e0b; }
+        .flow-step .who { font-size: 0.6rem; color: #888; }
+        .flow-step.active .who, .flow-step.forest-step .who { color: #bfdbfe; }
+        .flow-step.gap .who { color: #fcd34d; }
+        .flow-arrow { color: #444; font-size: 0.7rem; }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Concept Explanation */
+        .concept {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .concept.forest-concept {
+            background: #f0f9ff;
+            border: 1px solid #38bdf8;
+        }
+        .concept h3 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        .concept p { font-size: 0.75rem; color: #555; margin-bottom: 8px; }
+        .concept .example {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #666;
+        }
+
+        /* Protocol Table */
+        .protocol-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            margin-bottom: 20px;
+        }
+        .protocol-table th {
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .protocol-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e5e5e5;
+            vertical-align: top;
+        }
+        .protocol-table tr:nth-child(even) { background: #f8f8f8; }
+        .tag-sm {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+        .tag-sm.live { background: #dcfce7; color: #166534; }
+        .tag-sm.building { background: #fef3c7; color: #92400e; }
+        .tag-sm.standard { background: #dbeafe; color: #1e40af; }
+
+        /* Stack Layers */
+        .layer-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        .layer-row.forest-layer {
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+        .layer-row.gap-layer {
+            border: 2px dashed #f59e0b;
+            background: #fffbeb;
+        }
+        .layer-label {
+            background: #1a1a1a;
+            color: white;
+            padding: 10px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .layer-row.forest-layer .layer-label {
+            background: #0891b2;
+        }
+        .layer-row.gap-layer .layer-label {
+            background: #f59e0b;
+            color: #1a1a1a;
+        }
+        .layer-label .sub { font-size: 0.6rem; color: #888; font-weight: 400; margin-top: 2px; }
+        .layer-row.forest-layer .layer-label .sub { color: #a5f3fc; }
+        .layer-row.gap-layer .layer-label .sub { color: #451a03; }
+        .layer-content {
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .tag.dom { background: #1a1a1a; color: white; }
+        .tag.maj { background: #e5e5e5; color: #1a1a1a; }
+        .tag.em { background: white; border: 1px solid #ccc; color: #666; }
+        .tag.stacks { background: #dbeafe; border: 1px solid #3b82f6; color: #1e40af; }
+        .tag.forest { background: #0891b2; color: white; font-weight: 700; }
+        .tag.new { border: 1px dashed #f59e0b; color: #d97706; background: white; }
+        .tag.gap { border: 1px dashed #dc2626; color: #dc2626; background: #fef2f2; }
+        .divider { width: 1px; height: 16px; background: #ddd; margin: 0 4px; }
+        .sub-label { font-size: 0.6rem; color: #999; text-transform: uppercase; }
+
+        /* Forest Opportunity Section */
+        .forest-section {
+            background: linear-gradient(135deg, #0c4a6e, #0e7490);
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .forest-section h2 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #a5f3fc;
+        }
+        .forest-section p { font-size: 0.85rem; color: #e0f2fe; margin-bottom: 12px; }
+
+        .forest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .forest-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .forest-card h4 {
+            font-size: 0.8rem;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+        .forest-card p {
+            font-size: 0.75rem;
+            color: #bae6fd;
+            margin: 0;
+        }
+
+        /* MCP Server Section */
+        .mcp-section {
+            background: #18181b;
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .mcp-section h3 {
+            font-size: 0.9rem;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+        .mcp-example {
+            background: #27272a;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            margin-bottom: 12px;
+        }
+        .mcp-example .comment { color: #71717a; }
+        .mcp-example .agent { color: #38bdf8; }
+        .mcp-example .forest { color: #34d399; }
+        .mcp-example .human { color: #fbbf24; }
+
+        /* Use Cases Table */
+        .use-cases-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            margin: 16px 0;
+        }
+        .use-cases-table th {
+            background: #0891b2;
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .use-cases-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e5e5;
+            vertical-align: top;
+        }
+        .use-cases-table tr:nth-child(even) { background: #f0f9ff; }
+
+        /* Positioning Box */
+        .positioning-box {
+            background: #f8f8f8;
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .positioning-box h3 {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .positioning-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .positioning-col h4 {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .positioning-col p {
+            font-size: 0.85rem;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        .positioning-col.old { opacity: 0.6; }
+
+        /* Next Steps */
+        .next-steps {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .next-steps h3 {
+            font-size: 0.85rem;
+            color: #059669;
+            margin-bottom: 12px;
+        }
+        .next-steps ol {
+            font-size: 0.8rem;
+            color: #065f46;
+            margin-left: 20px;
+        }
+        .next-steps li { margin-bottom: 8px; }
+        .next-steps strong { color: #047857; }
+
+        /* Uncertainty Box */
+        .uncertainty {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .uncertainty-col {
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .uncertainty-col.sure { background: #ecfdf5; border: 1px solid #10b981; }
+        .uncertainty-col.unsure { background: #fef3c7; border: 1px solid #f59e0b; }
+        .uncertainty-col h4 { font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
+        .uncertainty-col.sure h4 { color: #059669; }
+        .uncertainty-col.unsure h4 { color: #d97706; }
+        .uncertainty-col ul { font-size: 0.7rem; margin-left: 14px; color: #555; }
+        .uncertainty-col li { margin-bottom: 3px; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e5e5;
+            margin-top: 24px;
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        /* Ads Section */
+        .ads-evolution {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .ads-evolution h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+        .ads-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .ads-col {
+            background: white;
+            border-radius: 6px;
+            padding: 12px;
+            border: 1px solid #e5e5e5;
+        }
+        .ads-col h4 { font-size: 0.7rem; color: #888; margin-bottom: 8px; text-transform: uppercase; }
+        .ads-col p { font-size: 0.75rem; color: #555; }
+
+        /* Competitive landscape */
+        .competitive {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .competitive h3 {
+            font-size: 0.85rem;
+            color: #991b1b;
+            margin-bottom: 12px;
+        }
+        .competitive p {
+            font-size: 0.8rem;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Agentic Commerce Stack</h1>
+        <p>Where Does Forest Admin Fit?</p>
+        <div class="internal-badge">🌲 FOREST ADMIN INTERNAL</div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="insight-box forest">
+        <h2>🎯 Executive Summary</h2>
+        <p>
+            Agentic commerce is the next wave: AI agents shopping on behalf of users. Everyone's building the <span class="highlight">checkout layer</span>.
+            <br><br>
+            <strong>No one is building what happens AFTER.</strong>
+            <br><br>
+            When agents transact at scale, merchants need operational infrastructure to process orders, handle exceptions, manage compliance, and keep humans in the loop.
+            <br><br>
+            <strong>Forest Admin can own "Agent Operations" — the runtime layer between checkout and fulfillment.</strong>
+        </p>
+    </div>
+
+    <!-- The Gap Visual -->
+    <div class="section-header">The Gap in the Stack</div>
+
+    <div class="flow-diagram">
+        <h3>Current Stack: Everyone Focused Here</h3>
+        <div class="flow-steps">
+            <div class="flow-step active">
+                <div class="num">01</div>
+                <div class="name">Intent</div>
+                <div class="who">LLM</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step active">
+                <div class="num">02</div>
+                <div class="name">Discovery</div>
+                <div class="who">Algolia, GMC</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step active">
+                <div class="num">03</div>
+                <div class="name">Checkout</div>
+                <div class="who">UCP, ACP</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step active">
+                <div class="num">04</div>
+                <div class="name">Payment</div>
+                <div class="who">PSPs</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step gap">
+                <div class="num">05</div>
+                <div class="name">??? GAP ???</div>
+                <div class="who">Who handles ops?</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="num">06</div>
+                <div class="name">Fulfillment</div>
+                <div class="who">ShipBob, 3PL</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flow-diagram" style="background: #0c4a6e;">
+        <h3>With Forest Admin: Agent Operations Layer</h3>
+        <div class="flow-steps">
+            <div class="flow-step">
+                <div class="num">01</div>
+                <div class="name">Intent</div>
+                <div class="who">LLM</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="num">02</div>
+                <div class="name">Discovery</div>
+                <div class="who">Algolia, GMC</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="num">03</div>
+                <div class="name">Checkout</div>
+                <div class="who">UCP, ACP</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="num">04</div>
+                <div class="name">Payment</div>
+                <div class="who">PSPs</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step forest-step">
+                <div class="num">05</div>
+                <div class="name">OPERATIONS</div>
+                <div class="who">🌲 Forest Admin</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="num">06</div>
+                <div class="name">Fulfillment</div>
+                <div class="who">ShipBob, 3PL</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What is Agent Operations -->
+    <div class="forest-section">
+        <h2>🌲 What is "Agent Operations"?</h2>
+        <p>
+            When AI agents transact at scale, merchants face a new category of operational challenges.
+            Traditional back-office tools weren't designed for agent-initiated transactions.
+        </p>
+        
+        <div class="forest-grid">
+            <div class="forest-card">
+                <h4>Order Processing</h4>
+                <p>Agent orders need validation, routing, exception handling. What happens when agent buys wrong SKU?</p>
+            </div>
+            <div class="forest-card">
+                <h4>Human-in-the-Loop</h4>
+                <p>Not all agent actions should be fully autonomous. Approval workflows for high-value or edge cases.</p>
+            </div>
+            <div class="forest-card">
+                <h4>Agent Audit Trail</h4>
+                <p>Compliance requires knowing: which agent, what authorization, what actions. Full agent activity logging.</p>
+            </div>
+            <div class="forest-card">
+                <h4>Exception Handling</h4>
+                <p>Agent checkout fails mid-transaction. Inventory mismatch. Address validation error. Who handles it?</p>
+            </div>
+            <div class="forest-card">
+                <h4>Returns & Disputes</h4>
+                <p>Agent buys wrong item. Customer disputes. New workflows needed for agent-initiated returns.</p>
+            </div>
+            <div class="forest-card">
+                <h4>Agent Governance</h4>
+                <p>Which agents can access what? Trust scores. Permission rules. Rate limiting bad agents.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MCP Server Opportunity -->
+    <div class="mcp-section">
+        <h3>💡 Concrete Opportunity: Forest MCP Server</h3>
+        <p style="font-size: 0.8rem; color: #a1a1aa; margin-bottom: 16px;">
+            MCP (Model Context Protocol) is how agents connect to tools. Algolia built one for search. Stripe built one for payments.
+            <br><strong style="color: #38bdf8;">Forest Admin can build one for operations.</strong>
+        </p>
+        
+        <div class="mcp-example">
+            <span class="comment"># Agent checks order status</span><br>
+            <span class="agent">Agent:</span> "Check status for order #12345"<br>
+            <span class="forest">Forest MCP:</span> → queries database → returns "Shipped, tracking: 1Z999..."<br><br>
+            
+            <span class="comment"># Agent requests refund (requires human approval)</span><br>
+            <span class="agent">Agent:</span> "Process refund for customer X, reason: wrong size"<br>
+            <span class="forest">Forest MCP:</span> → creates refund request → triggers approval workflow<br>
+            <span class="human">Human:</span> → reviews in Forest dashboard → approves<br>
+            <span class="forest">Forest MCP:</span> → executes refund → notifies agent<br><br>
+            
+            <span class="comment"># Agent updates shipping before fulfillment</span><br>
+            <span class="agent">Agent:</span> "Update shipping address for order #12345 to 123 New St"<br>
+            <span class="forest">Forest MCP:</span> → validates address → checks fulfillment status → updates record
+        </div>
+        
+        <p style="font-size: 0.75rem; color: #71717a;">
+            This positions Forest as the <strong style="color: white;">operational API that agents call</strong> — the same way Algolia is the search API agents call.
+        </p>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="section-header">Agent Operations Use Cases</div>
+
+    <table class="use-cases-table">
+        <tr>
+            <th>Scenario</th>
+            <th>What Happens Today</th>
+            <th>Forest Admin Solution</th>
+        </tr>
+        <tr>
+            <td><strong>Agent orders wrong item</strong></td>
+            <td>Customer contacts support. Manual investigation. No agent context.</td>
+            <td>Forest logs agent decision chain. Human reviews agent reasoning. One-click correction.</td>
+        </tr>
+        <tr>
+            <td><strong>Checkout fails mid-transaction</strong></td>
+            <td>Orphaned cart. No visibility. Customer confused.</td>
+            <td>Forest catches exception. Triggers retry workflow. Alerts human if persistent.</td>
+        </tr>
+        <tr>
+            <td><strong>Fraud pattern from agents</strong></td>
+            <td>Standard fraud tools don't understand agent behavior.</td>
+            <td>Forest tracks agent trust scores. Rules engine blocks suspicious patterns.</td>
+        </tr>
+        <tr>
+            <td><strong>Customer disputes agent purchase</strong></td>
+            <td>"I didn't authorize this." No audit trail of agent action.</td>
+            <td>Forest provides full agent audit log. KYA verification stored. Dispute resolution workflow.</td>
+        </tr>
+        <tr>
+            <td><strong>High-value order needs approval</strong></td>
+            <td>Agents either can or can't buy. No middle ground.</td>
+            <td>Forest workflow: agent initiates → human approves → agent completes. Configurable thresholds.</td>
+        </tr>
+        <tr>
+            <td><strong>Compliance: "Who authorized this?"</strong></td>
+            <td>Agents transact. Auditors ask questions. No answers.</td>
+            <td>Forest maintains agent authorization records, action logs, approval chains.</td>
+        </tr>
+    </table>
+
+    <!-- The Full Stack -->
+    <div class="section-header">The Full Stack (With Forest Admin)</div>
+
+    <!-- LLM Layer -->
+    <div class="layer-row">
+        <div class="layer-label">LLM / Interface<div class="sub">Who owns the user?</div></div>
+        <div class="layer-content">
+            <span class="tag dom">ChatGPT</span>
+            <span class="tag dom">Gemini</span>
+            <span class="tag maj">Claude</span>
+            <span class="tag maj">Apple Intelligence</span>
+            <span class="tag em">Perplexity</span>
+        </div>
+    </div>
+
+    <!-- Shopping Agent -->
+    <div class="layer-row">
+        <div class="layer-label">Shopping Agents<div class="sub">LLM + tools in action</div></div>
+        <div class="layer-content">
+            <span class="tag dom">ChatGPT Shopping</span>
+            <span class="tag dom">Google AI Mode</span>
+            <span class="tag maj">Amazon Rufus</span>
+            <span class="tag maj">Klarna AI</span>
+        </div>
+    </div>
+
+    <!-- Discovery -->
+    <div class="layer-row">
+        <div class="layer-label">Discovery / Retrieval<div class="sub">Where agents find products</div></div>
+        <div class="layer-content">
+            <span class="tag dom">Google Merchant Center</span>
+            <span class="tag dom">Shopify Storefront API</span>
+            <span class="tag stacks">Algolia (MCP server)</span>
+            <span class="tag em">Constructor.io</span>
+        </div>
+    </div>
+
+    <!-- Checkout -->
+    <div class="layer-row">
+        <div class="layer-label">Checkout / Protocol<div class="sub">How agent sends order</div></div>
+        <div class="layer-content">
+            <span class="tag dom">UCP (Google)</span>
+            <span class="tag dom">ACP (OpenAI)</span>
+            <span class="tag stacks">Rye Universal Checkout</span>
+            <span class="tag maj">Shopify Checkout API</span>
+        </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="layer-row">
+        <div class="layer-label">Payment Execution<div class="sub">Who processes the charge?</div></div>
+        <div class="layer-content">
+            <span class="tag dom">Stripe</span>
+            <span class="tag dom">Adyen</span>
+            <span class="tag maj">Worldpay</span>
+            <span class="tag stacks">Skyfire (USDC)</span>
+            <span class="tag maj">PayPlug</span>
+        </div>
+    </div>
+
+    <!-- FOREST LAYER -->
+    <div class="layer-row forest-layer">
+        <div class="layer-label">Agent Operations<div class="sub">🌲 THE FOREST OPPORTUNITY</div></div>
+        <div class="layer-content">
+            <span class="tag forest">🌲 Forest Admin</span>
+            <span class="tag gap">??? No one else ???</span>
+            <div class="divider"></div>
+            <span class="sub-label">Capabilities:</span>
+            <span class="tag em">Order processing</span>
+            <span class="tag em">Exception handling</span>
+            <span class="tag em">Human-in-the-loop</span>
+            <span class="tag em">Agent audit</span>
+            <span class="tag em">Governance</span>
+        </div>
+    </div>
+
+    <!-- Fulfillment -->
+    <div class="layer-row">
+        <div class="layer-label">Fulfillment<div class="sub">OMS / 3PL / Shipping</div></div>
+        <div class="layer-content">
+            <span class="tag dom">Amazon FBA</span>
+            <span class="tag maj">ShipBob</span>
+            <span class="tag maj">Flexport</span>
+            <span class="tag em">Shippo</span>
+            <span class="tag stacks">Rutter</span>
+        </div>
+    </div>
+
+    <!-- Positioning -->
+    <div class="positioning-box">
+        <h3>Positioning Shift</h3>
+        <div class="positioning-grid">
+            <div class="positioning-col old">
+                <h4>Current</h4>
+                <p>"Back-office admin panels for fintechs and tech companies"</p>
+            </div>
+            <div class="positioning-col">
+                <h4>Agentic Commerce</h4>
+                <p>"The operational runtime for AI agent commerce — where agents call APIs and humans stay in the loop"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Forest Wins -->
+    <div class="insight-box opportunity">
+        <h2>✅ Why Forest Admin Can Win This</h2>
+        <p>
+            <strong>1. Already have the infrastructure:</strong> Workflows, audit logs, rules engine, approval chains — these are Forest core features.
+            <br><br>
+            <strong>2. MCP is the entry point:</strong> Build a Forest MCP Server. Agents call Forest to check status, trigger workflows, log actions.
+            <br><br>
+            <strong>3. Complementary to Shopify:</strong> Shopify does checkout. Shopify does NOT do complex operations. Forest fills the gap.
+            <br><br>
+            <strong>4. Category creation:</strong> "Agent Operations" doesn't exist as a category yet. First mover advantage.
+            <br><br>
+            <strong>5. Natural customer base:</strong> 500+ customers already using Forest for operations. Pitch agentic use cases to existing customers.
+        </p>
+    </div>
+
+    <!-- Competitive Landscape -->
+    <div class="competitive">
+        <h3>⚠️ Competitive Risk</h3>
+        <p>
+            <strong>Shopify</strong> could build this themselves. They have the merchant base and the checkout integration.
+            <br><br>
+            <strong>Retool/Internal tools</strong> could pivot to agent operations.
+            <br><br>
+            <strong>New startups</strong> will emerge in this space as agentic commerce scales.
+            <br><br>
+            <strong>Mitigation:</strong> Move fast. Build MCP server. Establish "Agent Operations" category before others define it.
+        </p>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="next-steps">
+        <h3>🚀 Recommended Next Steps</h3>
+        <ol>
+            <li><strong>Build Forest MCP Server (Q1 priority)</strong> — Let agents query/update operational data via MCP. This is the "in" to the ecosystem. Reference: Algolia's MCP server, Stripe's MCP server.</li>
+            <li><strong>Package "Agent Operations" use case</strong> — Take existing features (workflows, audit logs, rules) and position them for agent transactions.</li>
+            <li><strong>Partner with protocol players</strong> — Reach out to UCP/ACP teams. Position Forest as the operations layer that complements checkout.</li>
+            <li><strong>Target Shopify Plus merchants first</strong> — They have checkout. They don't have complex operations. Perfect fit.</li>
+            <li><strong>Publish thought leadership</strong> — "What happens after the agent checks out?" Own the narrative before competitors.</li>
+            <li><strong>Add "Agent Operations" to STACKS V23</strong> — Create the category in the market map.</li>
+        </ol>
+    </div>
+
+    <!-- Context: What's Happening in Market -->
+    <div class="section-header">Market Context (January 2026)</div>
+
+    <div class="insight-box breaking">
+        <h2>🔴 Recent Developments</h2>
+        <p>
+            <strong>Jan 12:</strong> Apple + Google AI deal. Gemini powers Siri. ~95% of phones now run Google AI.
+            <br><strong>Jan 11:</strong> Google launches UCP (Universal Commerce Protocol) with Shopify, Walmart, Target.
+            <br><strong>Jan 11:</strong> Google announces "Direct Offers" — ads in AI agent context.
+            <br><strong>Oct 2025:</strong> ChatGPT Shopping goes live. Instant checkout in ChatGPT.
+            <br><strong>Sep 2025:</strong> Google launches AP2 (Agent Payments Protocol) with 60+ partners.
+            <br><br>
+            <strong>The wave is here.</strong> Checkout layer is being built. Operations layer is wide open.
+        </p>
+    </div>
+
+    <!-- Protocol Table (Condensed) -->
+    <table class="protocol-table">
+        <tr>
+            <th>Protocol</th>
+            <th>Owner</th>
+            <th>What It Does</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td><strong>MCP</strong></td>
+            <td>Anthropic → Linux Foundation</td>
+            <td>How LLMs connect to tools. Foundation layer.</td>
+            <td><span class="tag-sm standard">Standard</span></td>
+        </tr>
+        <tr>
+            <td><strong>UCP</strong></td>
+            <td>Google + Shopify</td>
+            <td>Universal Commerce Protocol. Full shopping journey.</td>
+            <td><span class="tag-sm live">Live</span></td>
+        </tr>
+        <tr>
+            <td><strong>ACP</strong></td>
+            <td>OpenAI + Stripe</td>
+            <td>Powers ChatGPT Shopping checkout.</td>
+            <td><span class="tag-sm live">Live</span></td>
+        </tr>
+        <tr>
+            <td><strong>AP2</strong></td>
+            <td>Google</td>
+            <td>Agent Payments Protocol. Payment authorization.</td>
+            <td><span class="tag-sm live">Live</span></td>
+        </tr>
+        <tr>
+            <td><strong>KYAPay</strong></td>
+            <td>Skyfire</td>
+            <td>Know Your Agent. Agent identity + USDC rails.</td>
+            <td><span class="tag-sm live">Live</span></td>
+        </tr>
+    </table>
+
+    <!-- Uncertainty -->
+    <div class="uncertainty">
+        <div class="uncertainty-col sure">
+            <h4>✅ What We Know</h4>
+            <ul>
+                <li>Agentic commerce is happening — ChatGPT Shopping live</li>
+                <li>Checkout protocols are being built (UCP, ACP)</li>
+                <li>MCP is the standard for agent-tool connection</li>
+                <li>Operations layer is undefined — no clear player</li>
+                <li>Forest has the infrastructure (workflows, audit, rules)</li>
+            </ul>
+        </div>
+        <div class="uncertainty-col unsure">
+            <h4>⚠️ What We Don't Know</h4>
+            <ul>
+                <li>How fast will agent commerce scale?</li>
+                <li>Will Shopify build their own operations layer?</li>
+                <li>Which protocol wins (UCP vs ACP)?</li>
+                <li>Will merchants demand agent-specific operations?</li>
+                <li>Timing — is this 2026 or 2028?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TL;DR -->
+    <div class="insight-box forest">
+        <h2>📌 TL;DR for Forest Admin</h2>
+        <p>
+            <strong>The opportunity:</strong> Everyone's building agent checkout. No one's building agent operations.
+            <br><br>
+            <strong>Forest's play:</strong> Build MCP server. Position as "operational runtime for agentic commerce." Own the gap between checkout and fulfillment.
+            <br><br>
+            <strong>First move:</strong> Forest MCP Server that lets agents query order status, trigger workflows, and keep humans in the loop.
+            <br><br>
+            <strong>Timeline:</strong> The market is forming NOW. Protocols launched in last 6 months. Window to establish category is 12-18 months.
+        </p>
+    </div>
+
+    <div class="footer">
+        BUILD-STACKS × Forest Admin | Agentic Commerce Framework | January 15, 2026
+        <br>
+        🌲 Internal Document — For Forest Admin Strategic Planning
+    </div>
+
+</div>
+</body>
+</html>
